@@ -13,6 +13,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -24,6 +27,7 @@ public class CompanyControllerTest {
     private MockMvc mockMvc;
     @Autowired
     private CompanyController controller;
+
     @BeforeEach
     public void setup() {
         controller.clear();
@@ -54,9 +58,9 @@ public class CompanyControllerTest {
                 "name": "newSpring"
                 }
                 """;
-        Company company = new Company(null,"spring");
+        Company company = new Company(null, "spring");
         Company except = controller.create(company);
-        MockHttpServletRequestBuilder request = put("/companies/"+except.getId())
+        MockHttpServletRequestBuilder request = put("/companies/" + except.getId())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(requestBody);
 
@@ -104,6 +108,28 @@ public class CompanyControllerTest {
         mockMvc.perform(request)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2));
+    }
+
+    @Test
+    public void should_return_companies_when_get_list_by_page() throws Exception {
+        setup();
+        List<Company> companies = new ArrayList<Company>();
+        setup();
+        companies.add(new Company(null, "spring1"));
+        companies.add(new Company(null, "spring2"));
+        companies.add(new Company(null, "spring3"));
+        companies.add(new Company(null, "spring4"));
+        companies.add(new Company(null, "spring5"));
+        companies.add(new Company(null, "spring6"));
+        for (Company company : companies) {
+            controller.create(company);
+        }
+        MockHttpServletRequestBuilder request = get("/companies?page=1&size=5")
+                .contentType(MediaType.APPLICATION_JSON);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(5));
     }
 
 

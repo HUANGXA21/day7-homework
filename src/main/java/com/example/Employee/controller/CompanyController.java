@@ -63,7 +63,15 @@ public class CompanyController {
 
     @GetMapping()
     @ResponseStatus(HttpStatus.OK)
-    public List<Company> getCompanies() {
-        return companies;
+    public List<Company> getCompanies(@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
+        if(page==null&&size==null){
+            return companies;
+        }
+        int startIndex = (page - 1) * size;
+        int endIndex = Math.min(startIndex + size, companies.size());
+        if (startIndex >= companies.size()) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(companies.subList(startIndex, endIndex));
     }
 }
