@@ -2,6 +2,7 @@ package com.example.Employee;
 
 import com.example.Employee.controller.EmployeeController;
 import com.example.Employee.record.Employee;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -20,6 +21,11 @@ public class EmployeeControllerTest {
     private MockMvc mockMvc;
     @Autowired
     private EmployeeController employeeController;
+
+    @BeforeEach
+    public void setup() {
+        employeeController.clear();
+    }
 
     @Test
     public void should_return_created_employee_when_post() throws Exception {
@@ -45,7 +51,7 @@ public class EmployeeControllerTest {
     }
 
     @Test
-    public void should_return_employee_employee_when_get_employee_with_id_exist() throws Exception {
+    public void should_return_employee_when_get_employee_with_id_exist() throws Exception {
         Employee employee = new Employee(null, "John Smith", 32, "Male", 5000.0);
         Employee expect = employeeController.create(employee);
         MockHttpServletRequestBuilder request = get("/employees/" + expect.id())
@@ -59,4 +65,25 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.gender").value(expect.gender()))
                 .andExpect(jsonPath("$.salary").value(expect.salary()));
     }
+
+    @Test
+    public void should_return_males__when_get_employees_by_male() throws Exception {
+        setup();
+        Employee employee1 = new Employee(null, "John Smith", 32, "Male", 5000.0);
+        Employee employee2 = new Employee(null, "Lily", 38, "Female", 5000.0);
+        Employee expect = employeeController.create(employee1);
+        employeeController.create(employee2);
+        MockHttpServletRequestBuilder request = get("/employees?gender=Male")
+                .contentType(MediaType.APPLICATION_JSON);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(expect.id()))
+                .andExpect(jsonPath("$[0].name").value(expect.name()))
+                .andExpect(jsonPath("$[0].age").value(expect.age()))
+                .andExpect(jsonPath("$[0].gender").value(expect.gender()))
+                .andExpect(jsonPath("$[0].salary").value(expect.salary()));
+    }
+
 }

@@ -15,6 +15,10 @@ public class EmployeeController {
     private List<Employee> employees = new ArrayList<Employee>();
     private int id = 0;
 
+    public void clear() {
+        employees.clear();
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Employee create(@RequestBody Employee employee) {
@@ -33,5 +37,17 @@ public class EmployeeController {
                 return employee;
         }
         return null;
+    }
+
+    @GetMapping()
+    @ResponseStatus(HttpStatus.OK)
+    public List<Employee> getMaleEmployees(@RequestParam(required = false) String gender) {
+        List<Employee> result = new ArrayList<>();
+        for (Employee employee : employees) {
+            if (employee.gender().compareToIgnoreCase(gender) == 0) {
+                result.add(employee);
+            }
+        }
+        return result;
     }
 }
