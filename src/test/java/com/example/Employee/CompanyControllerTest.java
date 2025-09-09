@@ -1,6 +1,7 @@
 package com.example.Employee;
 
 import com.example.Employee.controller.CompanyController;
+import com.example.Employee.record.Company;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,7 +11,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -42,4 +43,25 @@ public class CompanyControllerTest {
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.name").value("spring"));
     }
+
+
+    @Test
+    public void should_return_company_when_update_name() throws Exception {
+        String requestBody = """
+                {
+                "name": "newSpring"
+                }
+                """;
+        Company company = new Company(null,"spring");
+        Company except = controller.create(company);
+        MockHttpServletRequestBuilder request = put("/companies/"+except.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("newSpring"));
+    }
+
+
 }

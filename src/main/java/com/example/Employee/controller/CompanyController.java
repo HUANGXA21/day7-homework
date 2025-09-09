@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @RestController
 @RequestMapping("companies")
@@ -22,8 +23,21 @@ public class CompanyController {
     @ResponseStatus(HttpStatus.CREATED)
     public Company create(@RequestBody Company company) {
         int id = ++this.id;
-        Company newCompany = new Company(id,company.name());
-        companies.add(newCompany);
-        return newCompany;
+        company.setId(id);
+        companies.add(company);
+        return company;
     }
+
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public Company update(@PathVariable int id, @RequestBody Company updatedCompany) {
+        Company company = companies.stream()
+                .filter(c -> c.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException("Company not found with id: " + id));
+
+        company.setName(updatedCompany.getName());
+        return company;
+    }
+
 }
