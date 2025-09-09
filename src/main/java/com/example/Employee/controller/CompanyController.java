@@ -40,4 +40,15 @@ public class CompanyController {
         return company;
     }
 
+    @DeleteMapping("{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCompany(@PathVariable int id) {
+        for (Company company : companies) {
+            if (company.getId().equals(id)) {
+                companies.remove(company);
+                break;
+            }
+        }
+    }
+
 }
