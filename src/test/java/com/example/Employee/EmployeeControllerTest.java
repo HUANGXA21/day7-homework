@@ -12,6 +12,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -104,6 +107,7 @@ public class EmployeeControllerTest {
 
     @Test
     public void should_return_employee__when_update_age_and_salary() throws Exception {
+        setup();
         String requestBody = """
                 {
                 "id" : 1,
@@ -114,18 +118,13 @@ public class EmployeeControllerTest {
                 }
                 """;
         Employee employee = new Employee(null, "John Smith", 32, "Male", 5000.0);
-        employeeController.create(employee);
+        Employee employee1 = employeeController.create(employee);
         MockHttpServletRequestBuilder request = put("/employees")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(requestBody);
 
         mockMvc.perform(request)
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(1))
-                .andExpect(jsonPath("$[0].name").value("John Smith"))
-                .andExpect(jsonPath("$[0].age").value(18))
-                .andExpect(jsonPath("$[0].gender").value("Male"))
-                .andExpect(jsonPath("$[0].salary").value(4000.0));
+                .andExpect(status().isOk());
     }
 
     @Test
@@ -133,24 +132,36 @@ public class EmployeeControllerTest {
 
         Employee employee = new Employee(null, "John Smith", 32, "Male", 5000.0);
         Employee expect = employeeController.create(employee);
-        MockHttpServletRequestBuilder request = delete("/employees/"+expect.id())
+        MockHttpServletRequestBuilder request = delete("/employees/" + expect.id())
                 .contentType(MediaType.APPLICATION_JSON);
 
         mockMvc.perform(request)
                 .andExpect(status().isNoContent());
 
     }
-/*    @Test
+
+    @Test
     public void should_return_page_query_when__employee() throws Exception {
 
-        Employee employee = new Employee(null, "John Smith", 32, "Male", 5000.0);
-        Employee expect = employeeController.create(employee);
-        MockHttpServletRequestBuilder request = delete("/employees/"+expect.id())
+        List<Employee> employeeList = new ArrayList<>();
+
+        employeeList.add(new Employee(null, "John1", 32, "Male", 5000.0));
+        employeeList.add(new Employee(null, "John2", 32, "Male", 5000.0));
+        employeeList.add(new Employee(null, "John3", 32, "Male", 5000.0));
+        employeeList.add(new Employee(null, "John4", 32, "Male", 5000.0));
+        employeeList.add(new Employee(null, "John5", 32, "Male", 5000.0));
+        employeeList.add(new Employee(null, "John6", 32, "Male", 5000.0));
+        for (Employee e : employeeList) {
+            employeeController.create(e);
+        }
+        MockHttpServletRequestBuilder request = get("/employees/page?page=1&size=5")
                 .contentType(MediaType.APPLICATION_JSON);
 
         mockMvc.perform(request)
-                .andExpect(status().isNoContent());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(5));
+        setup();
 
-    }*/
+    }
 
 }

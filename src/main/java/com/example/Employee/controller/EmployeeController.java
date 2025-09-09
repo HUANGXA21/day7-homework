@@ -77,4 +77,16 @@ public class EmployeeController {
         }
     }
 
+    @GetMapping("/page")
+    @ResponseStatus(HttpStatus.OK)
+    public List<Employee> pageEmployees(@RequestParam int page, @RequestParam int size) {
+        int startIndex = (page - 1) * size;
+        int endIndex = Math.min(startIndex + size, employees.size());
+        if (startIndex >= employees.size()) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(employees.subList(startIndex, endIndex));
+    }
+
+
 }
