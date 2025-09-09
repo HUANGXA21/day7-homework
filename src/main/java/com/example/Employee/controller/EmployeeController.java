@@ -42,6 +42,9 @@ public class EmployeeController {
     @GetMapping()
     @ResponseStatus(HttpStatus.OK)
     public List<Employee> getMaleEmployees(@RequestParam(required = false) String gender) {
+        if(gender == null) {
+            return employees;
+        }
         List<Employee> result = new ArrayList<>();
         for (Employee employee : employees) {
             if (employee.gender().compareToIgnoreCase(gender) == 0) {
@@ -50,4 +53,7 @@ public class EmployeeController {
         }
         return result;
     }
+
+
+
 }
