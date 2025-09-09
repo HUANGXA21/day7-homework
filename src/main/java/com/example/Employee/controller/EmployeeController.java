@@ -23,4 +23,15 @@ public class EmployeeController {
         employees.add(newEmployee);
         return newEmployee;
     }
+
+
+    @GetMapping("{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public Employee getEmployeeById(@PathVariable int id) {
+        for (Employee employee : employees) {
+            if (employee.id().equals(id))
+                return employee;
+        }
+        return null;
+    }
 }
