@@ -66,5 +66,15 @@ public class EmployeeController {
         return employees;
     }
 
+    @DeleteMapping("{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteEmployees(@PathVariable int id) {
+        for (Employee employee : employees) {
+            if (employee.id().equals(id)) {
+                employees.remove(employee);
+                break;
+            }
+        }
+    }
 
 }

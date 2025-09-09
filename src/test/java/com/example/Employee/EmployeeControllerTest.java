@@ -128,22 +128,29 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$[0].salary").value(4000.0));
     }
 
-/*    @Test
-    public void should_return_true_when_delete_employee() throws Exception {
+    @Test
+    public void should_success_when_delete_employee() throws Exception {
 
         Employee employee = new Employee(null, "John Smith", 32, "Male", 5000.0);
         Employee expect = employeeController.create(employee);
-        MockHttpServletRequestBuilder request = delete("/employees"+expect.id())
+        MockHttpServletRequestBuilder request = delete("/employees/"+expect.id())
                 .contentType(MediaType.APPLICATION_JSON);
 
         mockMvc.perform(request)
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(1))
-                .andExpect(jsonPath("$[0].name").value("John Smith"))
-                .andExpect(jsonPath("$[0].age").value(32))
-                .andExpect(jsonPath("$[0].gender").value("Male"))
-                .andExpect(jsonPath("$[0].salary").value(5000.0));
-    }*/
+                .andExpect(status().isNoContent());
 
+    }
+/*    @Test
+    public void should_return_page_query_when__employee() throws Exception {
+
+        Employee employee = new Employee(null, "John Smith", 32, "Male", 5000.0);
+        Employee expect = employeeController.create(employee);
+        MockHttpServletRequestBuilder request = delete("/employees/"+expect.id())
+                .contentType(MediaType.APPLICATION_JSON);
+
+        mockMvc.perform(request)
+                .andExpect(status().isNoContent());
+
+    }*/
 
 }
