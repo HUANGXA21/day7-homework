@@ -92,7 +92,7 @@ public class CompanyControllerTest {
     }
 
     @Test
-    public void should_return_employees__when_get_list() throws Exception {
+    public void should_return_companies_when_get_list() throws Exception {
         setup();
         Company company1 = new Company(null, "spring1");
         Company company2 = new Company(null, "spring2");
