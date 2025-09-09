@@ -3,6 +3,7 @@ package com.example.Employee;
 import com.example.Employee.controller.CompanyController;
 import com.example.Employee.record.Company;
 
+import com.example.Employee.record.Employee;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -88,6 +89,21 @@ public class CompanyControllerTest {
                 .andExpect(jsonPath("$.id").value(expect.getId()))
                 .andExpect(jsonPath("$.name").value(expect.getName()));
 
+    }
+
+    @Test
+    public void should_return_employees__when_get_list() throws Exception {
+        setup();
+        Company company1 = new Company(null, "spring1");
+        Company company2 = new Company(null, "spring2");
+        controller.create(company1);
+        controller.create(company2);
+        MockHttpServletRequestBuilder request = get("/companies")
+                .contentType(MediaType.APPLICATION_JSON);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
     }
 
 

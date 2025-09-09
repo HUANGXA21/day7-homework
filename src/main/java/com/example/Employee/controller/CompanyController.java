@@ -61,4 +61,9 @@ public class CompanyController {
         return null;
     }
 
+    @GetMapping()
+    @ResponseStatus(HttpStatus.OK)
+    public List<Company> getCompanies() {
+        return companies;
+    }
 }
