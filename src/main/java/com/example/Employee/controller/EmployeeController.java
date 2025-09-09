@@ -42,7 +42,7 @@ public class EmployeeController {
     @GetMapping()
     @ResponseStatus(HttpStatus.OK)
     public List<Employee> getMaleEmployees(@RequestParam(required = false) String gender) {
-        if(gender == null) {
+        if (gender == null) {
             return employees;
         }
         List<Employee> result = new ArrayList<>();
@@ -54,6 +54,17 @@ public class EmployeeController {
         return result;
     }
 
+    @PutMapping()
+    @ResponseStatus(HttpStatus.OK)
+    public List<Employee> getMaleEmployees(@RequestBody Employee employee) {
+        for (Employee e : employees) {
+            if (e.id().equals(employee.id())) {
+                employees.remove(e);
+                employees.add(employee);
+            }
+        }
+        return employees;
+    }
 
 
 }

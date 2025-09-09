@@ -2,6 +2,7 @@ package com.example.Employee;
 
 import com.example.Employee.controller.EmployeeController;
 import com.example.Employee.record.Employee;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -101,6 +102,48 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.length()").value(2));
     }
 
+    @Test
+    public void should_return_employee__when_update_age_and_salary() throws Exception {
+        String requestBody = """
+                {
+                "id" : 1,
+                "name": "John Smith",
+                "age": 18,
+                "gender": "Male",
+                "salary": 4000.0
+                }
+                """;
+        Employee employee = new Employee(null, "John Smith", 32, "Male", 5000.0);
+        employeeController.create(employee);
+        MockHttpServletRequestBuilder request = put("/employees")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(requestBody);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].name").value("John Smith"))
+                .andExpect(jsonPath("$[0].age").value(18))
+                .andExpect(jsonPath("$[0].gender").value("Male"))
+                .andExpect(jsonPath("$[0].salary").value(4000.0));
+    }
+
+/*    @Test
+    public void should_return_true_when_delete_employee() throws Exception {
+
+        Employee employee = new Employee(null, "John Smith", 32, "Male", 5000.0);
+        Employee expect = employeeController.create(employee);
+        MockHttpServletRequestBuilder request = delete("/employees"+expect.id())
+                .contentType(MediaType.APPLICATION_JSON);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].name").value("John Smith"))
+                .andExpect(jsonPath("$[0].age").value(32))
+                .andExpect(jsonPath("$[0].gender").value("Male"))
+                .andExpect(jsonPath("$[0].salary").value(5000.0));
+    }*/
 
 
 }
