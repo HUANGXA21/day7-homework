@@ -51,4 +51,14 @@ public class CompanyController {
         }
     }
 
+    @GetMapping("{id}")
+    @ResponseStatus(HttpStatus.OK)
+    public Company getCompanyById(@PathVariable int id) {
+        for (Company company : companies) {
+            if (company.getId().equals(id))
+                return company;
+        }
+        return null;
+    }
+
 }

@@ -2,7 +2,7 @@ package com.example.Employee;
 
 import com.example.Employee.controller.CompanyController;
 import com.example.Employee.record.Company;
-import com.example.Employee.record.Employee;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,11 +68,26 @@ public class CompanyControllerTest {
     public void should_success_when_delete_company() throws Exception {
         Company company = new Company(null, "spring");
         Company expect = controller.create(company);
-        MockHttpServletRequestBuilder request = delete("/employees/" + expect.getId())
+        MockHttpServletRequestBuilder request = delete("/companies/" + expect.getId())
                 .contentType(MediaType.APPLICATION_JSON);
 
         mockMvc.perform(request)
                 .andExpect(status().isNoContent());
+    }
+
+    @Test
+    public void should_return_company_when_get_company_by_id() throws Exception {
+        setup();
+        Company company = new Company(null, "spring");
+        Company expect = controller.create(company);
+        MockHttpServletRequestBuilder request = get("/companies/" + expect.getId())
+                .contentType(MediaType.APPLICATION_JSON);
+
+        mockMvc.perform(request)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(expect.getId()))
+                .andExpect(jsonPath("$.name").value(expect.getName()));
+
     }
 
 
