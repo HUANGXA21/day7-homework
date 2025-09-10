@@ -1,7 +1,6 @@
 package com.example.Employee.controller;
 
 import com.example.Employee.record.Company;
-import com.example.Employee.record.Employee;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -64,7 +63,7 @@ public class CompanyController {
     @GetMapping()
     @ResponseStatus(HttpStatus.OK)
     public List<Company> getCompanies(@RequestParam(required = false) Integer page, @RequestParam(required = false) Integer size) {
-        if(page==null&&size==null){
+        if (page == null && size == null) {
             return companies;
         }
         int startIndex = (page - 1) * size;

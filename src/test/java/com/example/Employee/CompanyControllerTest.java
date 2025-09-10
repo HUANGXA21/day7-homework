@@ -114,7 +114,6 @@ public class CompanyControllerTest {
     public void should_return_companies_when_get_list_by_page() throws Exception {
         setup();
         List<Company> companies = new ArrayList<Company>();
-        setup();
         companies.add(new Company(null, "spring1"));
         companies.add(new Company(null, "spring2"));
         companies.add(new Company(null, "spring3"));
